@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#280607">
+
+<title>HPL X-MAS Holiday Dinner</title>
+
+<style>
+
+:root {
+    color-scheme: dark;
+    --gold: #e8c67d;
+    --art: url("xmas.webp");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #f8e6bf;
+}
+
+body {
+    min-height: 100svh;
+    background: radial-gradient(
+        ellipse at 50% 42%,
+        #571214 0%,
+        #360909 52%,
+        #1e0405 100%
+    );
+    overflow-x: hidden;
+}
+
+body:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .16;
+    background-image: repeating-linear-gradient(
+        117deg,
+        transparent 0px,
+        rgba(244,198,134,.06) 1px,
+        transparent 2px,
+        transparent 5px
+    );
+}
+
+/* GOLDEN SNOWFLAKES */
+
+.flakes {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.flake {
+    position: absolute;
+    top: -3rem;
+    color: #d9b36f;
+    text-shadow: 0 0 7px rgba(255,199,112,.4);
+    animation: fall var(--time) linear infinite;
+    opacity: var(--opacity);
+    font-size: var(--size);
+}
+
+@keyframes fall {
+    0% {
+        transform: translate(0,-8vh) rotate(0);
+    }
+    100% {
+        transform: translate(var(--drift),115vh) rotate(240deg);
+    }
+}
+
+/* MAIN SCREEN */
+
+.shell {
+    position: relative;
+    z-index: 2;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px max(24px,env(safe-area-inset-bottom));
+}
+
+.invitation {
+    width: min(100%,435px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stage {
+    width: 100%;
+    aspect-ratio: 1638/2048;
+    position: relative;
+    isolation: isolate;
+    perspective: 1200px;
+    filter: drop-shadow(0 13px 22px #10020388);
+    cursor: pointer;
+}
+
+.stage:focus-visible {
+    outline: 2px solid #e8c67d;
+    outline-offset: 8px;
+}
+
+.stage.open,
+.stage.opening {
+    cursor: default;
+}
+
+.stage > * {
+    pointer-events: none;
+}
+
+.art {
+    position: absolute;
+    inset: 0;
+    background: var(--art) center/100% 100% no-repeat;
+}
+
+/* ENVELOPE */
+
+.back {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 54.44%;
+    bottom: 0;
+    background: linear-gradient(
+        145deg,
+        #5b1917,
+        #3d0d0e 64%,
+        #6b221d
+    );
+    z-index: 1;
+    border-radius: 2px 2px 0 0;
+    box-shadow: inset 0 1px 1px #bd655947;
+}
+
+.lid {
+    position: absolute;
+    left: 0;
+    top: 54.44%;
+    width: 100%;
+    height: 33%;
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    z-index: 4;
+    transition: transform .9s cubic-bezier(.36,.75,.22,1);
+    transform-style: preserve-3d;
+}
+
+.lid-surface {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        53% 96%,
+        50% 100%,
+        47% 96%
+    );
+    background:
+        repeating-linear-gradient(
+            119deg,
+            #ffdfba08 0,
+            .3px,
+            transparent .6px,
+            transparent 2.8px
+        ),
+        linear-gradient(
+            150deg,
+            #712b25,
+            #5a1b18 60%,
+            #42100e
+        );
+    background-blend-mode: overlay, normal;
+    filter: drop-shadow(0 4px 5px #1c0202aa);
+    backface-visibility: hidden;
+}
+
+.lid-surface.reverse {
+    transform: rotateX(180deg);
+    background: linear-gradient(
+        135deg,
+        #68231d,
+        #4b1512 80%
+    );
+    clip-path: polygon(
+        0 100%,
+        100% 100%,
+        53% 4%,
+        50% 0,
+        47% 4%
+    );
+}
+
+/* INVITATION PAPER */
+
+.paper-window {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.paper {
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 54.46%,
+        96% 54.46%,
+        60% 83%,
+        50% 91%,
+        40% 83%,
+        4.3% 54.46%,
+        0 54.46%
+    );
+
+    transform: translateY(56%);
+    opacity: 0;
+
+    transition:
+        transform 1.55s cubic-bezier(.2,.72,.24,1),
+        opacity .15s;
+}
+
+/* ORIGINAL ENVELOPE FRONT */
+
+.front {
+    z-index: 5;
+
+    clip-path: polygon(
+        0 54.44%,
+        3.85% 54.44%,
+        39.4% 82.3%,
+        50% 91%,
+        60.7% 82.3%,
+        96.3% 54.44%,
+        100% 54.44%,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* ORIGINAL HPL WAX SEAL */
+
+.seal {
+    z-index: 6;
+
+    clip-path: polygon(
+        38.45% 85.5%,
+        39.15% 82.9%,
+        40.65% 80.45%,
+        42.9% 78.35%,
+        46.4% 76.9%,
+        49.55% 76.60%,
+        53.35% 77.0%,
+        56.8% 78.3%,
+        59.2% 80.4%,
+        60.8% 83%,
+        61.5% 85.55%,
+        60.9% 88.5%,
+        59.1% 91.05%,
+        56.1% 93.3%,
+        52.0% 94.75%,
+        48.6% 94.75%,
+        44.7% 93.75%,
+        41.6% 91.9%,
+        39.5% 89%,
+        38.45% 85.5%
+    );
+}
+
+/* COMPLETE ORIGINAL ARTWORK */
+
+.whole {
+    opacity: 0;
+    z-index: 7;
+    transition: opacity .28s;
+    border-radius: 1px;
+}
+
+/* OPENING ANIMATION */
+
+.stage.opening .lid,
+.stage.open .lid {
+    transform: rotateX(-180deg);
+}
+
+.stage.lifting .lid,
+.stage.open .lid {
+    z-index: 2;
+}
+
+.stage.lifting .paper,
+.stage.open .paper {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stage.open .whole {
+    opacity: 1;
+}
+
+/* CONTROLS */
+
+.controls {
+    width: 100%;
+    position: relative;
+    padding: 16px 3px 2px;
+    min-height: 151px;
+}
+
+.hint {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 2;
+    border: 0;
+    background: none;
+    color: var(--gold);
+    font: italic 1.15rem Georgia, serif;
+    cursor: pointer;
+    padding: 15px 25px 12px;
+    text-shadow: 0 1px 3px #210202;
+}
+
+.hint:after {
+    content: "";
+    display: block;
+    width: 105px;
+    height: 1px;
+    margin: 12px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d1ae65,
+        transparent
+    );
+}
+
+.hint:focus-visible,
+.replay:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.hint[hidden] {
+    display: none;
+}
+
+.actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition:
+        opacity .5s,
+        transform .5s,
+        visibility 0s .5s;
+}
+
+.actions.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+.action {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 51px;
+    border: 1px solid #dbbb78;
+    border-radius: 12px;
+    color: #ffe9b8;
+    background: #3d090e8a;
+    text-decoration: none;
+    font: 1.04rem Georgia, serif;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.action:hover,
+.action:focus-visible {
+    background: #7d2b2d;
+    outline: 2px solid #e3c18a;
+    outline-offset: 3px;
+}
+
+.action:active {
+    transform: scale(.98);
+}
+
+/* GOLDEN ICONS */
+
+.symbol {
+    position: relative;
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    color: #e8c67d;
+    flex: none;
+}
+
+.calendar-icon {
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    background: linear-gradient(
+        currentColor,
+        currentColor
+    ) center 5px/100% 1px no-repeat;
+}
+
+.calendar-icon:before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: -3px;
+    height: 5px;
+    border-left: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+}
+
+.calendar-icon:after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    width: 2px;
+    height: 2px;
+    background: currentColor;
+    box-shadow:
+        4px 0 currentColor,
+        0 4px currentColor,
+        4px 4px currentColor;
+}
+
+.pin-icon {
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid currentColor;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    margin-right: 3px;
+}
+
+.pin-icon:after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+.replay {
+    align-self: center;
+    border: none;
+    color: #d5b77c;
+    background: none;
+    font: italic .92rem Georgia, serif;
+    cursor: pointer;
+    padding: 7px 15px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (min-width: 650px) {
+    .invitation {
+        width: min(
+            100%,
+            min(435px,calc((100svh - 200px) * .8))
+        );
+    }
+}
+
+@media (max-height: 700px) and (max-width: 649px) {
+    .shell {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .invitation {
+        width: min(100%,365px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flake {
+        animation: none;
+        top: var(--position);
+    }
+
+    *, *:before, *:after {
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="flakes" aria-hidden="true"></div>
+
+<main class="shell">
+
+    <div class="invitation">
+
+        <div class="stage"
+             role="button"
+             tabindex="0"
+             aria-label="Open HPL Christmas dinner invitation"
+             aria-expanded="false">
+
+            <div class="back"></div>
+
+            <div class="lid">
+                <div class="lid-surface"></div>
+                <div class="lid-surface reverse"></div>
+            </div>
+
+            <div class="paper-window">
+                <div class="art paper" aria-hidden="true"></div>
+            </div>
+
+            <div class="art front" aria-hidden="true"></div>
+
+            <div class="art seal" aria-hidden="true"></div>
+
+            <div class="art whole"
+                 role="img"
+                 aria-label="HPL X-MAS Holiday Dinner, December 23, 8.00 PM, 172 Kifissias Ave., Maroussi">
+            </div>
+
+        </div>
+
+        <div class="controls">
+
+            <button class="hint" type="button">
+                Tap to open
+            </button>
+
+            <div class="actions" aria-hidden="true" inert>
+
+                <button class="action calendar" type="button">
+                    <span class="symbol calendar-icon"
+                          aria-hidden="true"></span>
+                    Add to Calendar
+                </button>
+
+                <a class="action"
+                   href="https://www.google.com/maps/search/?api=1&amp;query=Leoforos%20Kifisias%20172%2C%20Marousi%2C%20Greece"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <span class="symbol pin-icon"
+                          aria-hidden="true"></span>
+                    View Location
+
+                </a>
+
+                <button class="replay" type="button">
+                    Replay
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+
+/* GOLDEN SNOWFLAKES */
+
+const flakes = document.querySelector('.flakes');
+
+for (let i = 0; i < 48; i++) {
+
+    const f = document.createElement('span');
+
+    f.className = 'flake';
+
+    f.textContent =
+        i % 6 === 0 ? '❄' :
+        i % 4 === 0 ? '✦' : '·';
+
+    f.style.left = ((i * 43.27) % 100) + '%';
+
+    f.style.setProperty(
+        '--time',
+        (10 + (i * 3.1) % 18) + 's'
+    );
+
+    f.style.animationDelay = (-i * 1.73) + 's';
+
+    f.style.setProperty(
+        '--drift',
+        (-35 + (i * 31) % 82) + 'px'
+    );
+
+    f.style.setProperty(
+        '--size',
+        (8 + (i * 7) % 12) + 'px'
+    );
+
+    f.style.setProperty(
+        '--opacity',
+        String(.26 + (i % 6) * .09)
+    );
+
+    f.style.setProperty(
+        '--position',
+        (i * 13) % 100 + '%'
+    );
+
+    flakes.append(f);
+}
+
+/* ENVELOPE INTERACTION */
+
+const stage = document.querySelector('.stage');
+const hint = document.querySelector('.hint');
+const actions = document.querySelector('.actions');
+const replay = document.querySelector('.replay');
+
+let busy = false;
+let timers = [];
+
+function finish() {
+
+    stage.classList.remove('opening','lifting');
+    stage.classList.add('open');
+
+    stage.setAttribute('role','img');
+
+    stage.setAttribute(
+        'aria-label',
+        'HPL X-MAS Holiday Dinner invitation, December 23 at 8 PM, 172 Kifissias Ave., Maroussi'
+    );
+
+    stage.removeAttribute('tabindex');
+
+    actions.classList.add('visible');
+    actions.inert = false;
+    actions.setAttribute('aria-hidden','false');
+
+    busy = false;
+}
+
+function openInvitation() {
+
+    if (busy || stage.classList.contains('open')) {
+        return;
+    }
+
+    busy = true;
+
+    hint.hidden = true;
+
+    stage.setAttribute('aria-expanded','true');
+
+    stage.classList.add('opening');
+
+    const reduced = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    timers.push(
+
+        setTimeout(() => {
+            stage.classList.add('lifting');
+        }, reduced ? 0 : 680),
+
+        setTimeout(
+            finish,
+            reduced ? 30 : 2370
+        )
+
+    );
+}
+
+stage.addEventListener('click', openInvitation);
+
+stage.addEventListener('keydown', e => {
+
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openInvitation();
+    }
+
+});
+
+hint.addEventListener('click', openInvitation);
+
+/* REPLAY ANIMATION */
+
+replay.addEventListener('click', () => {
+
+    timers.forEach(clearTimeout);
+    timers = [];
+    busy = false;
+
+    actions.classList.remove('visible');
+    actions.inert = true;
+    actions.setAttribute('aria-hidden','true');
+
+    stage.classList.remove(
+        'opening',
+        'lifting',
+        'open'
+    );
+
+    stage.setAttribute('role','button');
+    stage.setAttribute('tabindex','0');
+
+    stage.setAttribute(
+        'aria-label',
+        'Open HPL Christmas dinner invitation'
+    );
+
+    stage.setAttribute('aria-expanded','false');
+
+    hint.hidden = false;
+
+    stage.focus();
+
+});
+
+/* ADD TO CALENDAR */
+
+document.querySelector('.calendar')
+.addEventListener('click', () => {
+
+    const stamp = new Date()
+        .toISOString()
+        .replace(/[-:]/g,'')
+        .replace(/\.\d{3}/,'');
+
+    const ics = [
+
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//HPL//Holiday Dinner//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:hpl-xmas-2026-12-23@invitation',
+        'DTSTAMP:' + stamp,
+        'DTSTART:20261223T180000Z',
+        'SUMMARY:HPL X-MAS Holiday Dinner',
+        'LOCATION:Λεωφόρος Κηφισίας 172\\, Μαρούσι',
+        'END:VEVENT',
+        'END:VCALENDAR',
+        ''
+
+    ].join('\r\n');
+
+    const blob = new Blob(
+        [ics],
+        {type: 'text/calendar;charset=utf-8'}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+
+    a.href = url;
+
+    a.download = 'HPL-XMAS-Holiday-Dinner.ics';
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 2000);
+
+});
+
+</script>
+
+</body>
+</html>
