@@ -9,9 +9,9 @@
 
 <meta name="theme-color" content="#280607">
 
-<title>HPL X-MAS Holiday Dinner</title>
-
 <link rel="preload" as="image" href="xmas.webp">
+
+<title>HPL X-MAS Holiday Dinner</title>
 
 <style>
 
@@ -51,6 +51,7 @@ body:before {
     inset: 0;
     pointer-events: none;
     opacity: .16;
+
     background-image: repeating-linear-gradient(
         117deg,
         transparent 0px,
@@ -98,11 +99,14 @@ body:before {
 .shell {
     position: relative;
     z-index: 2;
+
     min-height: 100vh;
     min-height: 100svh;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 24px 18px
              max(24px,env(safe-area-inset-bottom));
 }
@@ -117,10 +121,12 @@ body:before {
 .stage {
     width: 100%;
     aspect-ratio: 1638/2048;
+
     position: relative;
     isolation: isolate;
-    perspective: 1200px;
+
     filter: drop-shadow(0 13px 22px #10020388);
+
     cursor: pointer;
     touch-action: manipulation;
 }
@@ -149,6 +155,7 @@ body:before {
 
 .back {
     position: absolute;
+
     left: 0;
     right: 0;
     top: 54.44%;
@@ -162,39 +169,33 @@ body:before {
     );
 
     z-index: 1;
+
     border-radius: 2px 2px 0 0;
+
     box-shadow: inset 0 1px 1px #bd655947;
 }
 
-/* ENVELOPE LID */
+/* CORRECT ENVELOPE LID */
 
 .lid {
+
     position: absolute;
+
     left: 0;
     top: 54.44%;
+
     width: 100%;
     height: 33%;
 
-    transform-origin: top center;
-    -webkit-transform-origin: top center;
+    transform-origin: 50% 0%;
+    -webkit-transform-origin: 50% 0%;
 
-    transform: rotateX(0deg);
+    transform: scaleY(1);
 
     z-index: 4;
 
     transition: transform .9s
                 cubic-bezier(.36,.75,.22,1);
-
-    transform-style: preserve-3d;
-    -webkit-transform-style: preserve-3d;
-}
-
-/* FRONT SIDE OF LID */
-
-.lid-surface {
-
-    position: absolute;
-    inset: 0;
 
     clip-path: polygon(
         0 0,
@@ -221,34 +222,7 @@ body:before {
 
     background-blend-mode: overlay, normal;
 
-    filter: drop-shadow(0 4px 5px #1c0202aa);
-
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-}
-
-/* CORRECT REVERSE SIDE OF LID */
-
-.lid-surface.reverse {
-
-    transform: rotateX(180deg);
-
-    background: linear-gradient(
-        135deg,
-        #68231d,
-        #4b1512 80%
-    );
-
-    clip-path: polygon(
-        0 100%,
-        100% 100%,
-        53% 4%,
-        50% 0,
-        47% 4%
-    );
-
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    will-change: transform;
 }
 
 /* INVITATION PAPER */
@@ -259,6 +233,7 @@ body:before {
     inset: 0;
 
     overflow: hidden;
+
     z-index: 3;
 
     pointer-events: none;
@@ -352,7 +327,7 @@ body:before {
 .stage.opening .lid,
 .stage.open .lid {
 
-    transform: rotateX(-180deg);
+    transform: scaleY(-1);
 
 }
 
@@ -367,6 +342,7 @@ body:before {
 .stage.open .paper {
 
     opacity: 1;
+
     transform: translateY(0);
 
 }
@@ -382,6 +358,7 @@ body:before {
 .controls {
 
     width: 100%;
+
     position: relative;
 
     padding: 16px 3px 2px;
@@ -402,12 +379,14 @@ body:before {
     z-index: 2;
 
     border: 0;
+
     background: none;
     color: var(--gold);
 
     font: italic 1.15rem Georgia, serif;
 
     cursor: pointer;
+
     padding: 15px 25px 12px;
 
     text-shadow: 0 1px 3px #210202;
@@ -416,6 +395,7 @@ body:before {
 .hint:after {
 
     content: "";
+
     display: block;
 
     width: 105px;
@@ -431,6 +411,14 @@ body:before {
     );
 }
 
+.hint:focus-visible,
+.replay:focus-visible {
+
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+
+}
+
 .hint[hidden] {
 
     display: none;
@@ -443,9 +431,11 @@ body:before {
 
     display: flex;
     flex-direction: column;
+
     gap: 12px;
 
     opacity: 0;
+
     visibility: hidden;
     pointer-events: none;
 
@@ -460,9 +450,11 @@ body:before {
 .actions.visible {
 
     opacity: 1;
+
     visibility: visible;
-    transform: none;
     pointer-events: auto;
+
+    transform: none;
 
     transition-delay: 0s;
 }
@@ -472,6 +464,7 @@ body:before {
 .action {
 
     display: flex;
+
     gap: 12px;
 
     justify-content: center;
@@ -487,17 +480,21 @@ body:before {
     background: #3d090e8a;
 
     text-decoration: none;
+
     font: 1.04rem Georgia, serif;
 
     cursor: pointer;
-    touch-action: manipulation;
 
     transition: background .2s, transform .2s;
 }
 
-.action:hover {
+.action:hover,
+.action:focus-visible {
 
     background: #7d2b2d;
+
+    outline: 2px solid #e3c18a;
+    outline-offset: 3px;
 
 }
 
@@ -507,47 +504,45 @@ body:before {
 
 }
 
-button:focus-visible,
-a:focus-visible {
-
-    outline: 2px solid #e3c18a;
-    outline-offset: 4px;
-
-}
-
 /* GOLDEN ICONS */
 
 .symbol {
 
     position: relative;
+
     display: inline-block;
 
     width: 17px;
     height: 17px;
 
     color: #e8c67d;
+
     flex: none;
 }
 
 .calendar-icon {
 
     border: 1.5px solid currentColor;
+
     border-radius: 3px;
 
     background: linear-gradient(
         currentColor,
         currentColor
     ) center 5px/100% 1px no-repeat;
+
 }
 
 .calendar-icon:before {
 
     content: "";
+
     position: absolute;
 
     left: 4px;
     right: 4px;
     top: -3px;
+
     height: 5px;
 
     border-left: 1.5px solid currentColor;
@@ -557,6 +552,7 @@ a:focus-visible {
 .calendar-icon:after {
 
     content: "";
+
     position: absolute;
 
     left: 4px;
@@ -571,7 +567,10 @@ a:focus-visible {
         4px 0 currentColor,
         0 4px currentColor,
         4px 4px currentColor;
+
 }
+
+/* LOCATION ICON */
 
 .pin-icon {
 
@@ -579,21 +578,26 @@ a:focus-visible {
     height: 13px;
 
     border: 1.5px solid currentColor;
+
     border-radius: 50% 50% 50% 0;
 
     transform: rotate(-45deg);
+
     margin-right: 3px;
+
 }
 
 .pin-icon:after {
 
     content: "";
-    position: absolute;
 
+    position: absolute;
     inset: 3px;
 
     border: 1px solid currentColor;
+
     border-radius: 50%;
+
 }
 
 /* REPLAY */
@@ -603,12 +607,14 @@ a:focus-visible {
     align-self: center;
 
     border: none;
+
     color: #d5b77c;
     background: none;
 
     font: italic .92rem Georgia, serif;
 
     cursor: pointer;
+
     padding: 7px 15px;
 }
 
@@ -651,6 +657,7 @@ a:focus-visible {
     .flake {
 
         animation: none;
+
         top: var(--position);
 
     }
@@ -658,6 +665,7 @@ a:focus-visible {
     *, *:before, *:after {
 
         transition-duration: .01ms !important;
+
         transition-delay: 0ms !important;
 
     }
@@ -688,13 +696,7 @@ a:focus-visible {
 
             <div class="back"></div>
 
-            <div class="lid">
-
-                <div class="lid-surface"></div>
-
-                <div class="lid-surface reverse"></div>
-
-            </div>
+            <div class="lid"></div>
 
             <div class="paper-window">
 
@@ -738,7 +740,8 @@ a:focus-visible {
                 <!-- ADD TO CALENDAR -->
 
                 <a class="action calendar"
-                   href="./hpl-dinner.ics">
+                   href="./hpl-dinner.ics"
+                   type="text/calendar">
 
                     <span class="symbol calendar-icon"
                           aria-hidden="true">
@@ -837,6 +840,7 @@ const actions = document.querySelector('.actions');
 const replay = document.querySelector('.replay');
 
 let busy = false;
+
 let timers = [];
 
 /* FINISH OPENING */
@@ -858,7 +862,6 @@ function finish() {
     );
 
     stage.removeAttribute('tabindex');
-    stage.removeAttribute('aria-expanded');
 
     actions.classList.add('visible');
 
@@ -873,7 +876,7 @@ function finish() {
 
 }
 
-/* OPEN ENVELOPE */
+/* OPEN ENVELOPE UPWARDS */
 
 function openInvitation() {
 
@@ -907,13 +910,13 @@ function openInvitation() {
 
             stage.classList.add('lifting');
 
-        }, reduced ? 0 : 920),
+        }, reduced ? 0 : 1050),
 
         setTimeout(
 
             finish,
 
-            reduced ? 30 : 2550
+            reduced ? 30 : 2700
 
         )
 
@@ -995,9 +998,7 @@ replay.addEventListener('click', () => {
 
     hint.hidden = false;
 
-    stage.focus({
-        preventScroll: true
-    });
+    stage.focus();
 
 });
 
