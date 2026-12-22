@@ -9,7 +9,7 @@
 
 <meta name="theme-color" content="#280607">
 
-<link rel="preload" as="image" href="xmas.webp">
+<link rel="preload" as="image" href="xmas(1).webp">
 
 <title>HPL X-MAS Holiday Dinner</title>
 
@@ -18,7 +18,7 @@
 :root {
     color-scheme: dark;
     --gold: #e8c67d;
-    --art: url("xmas.webp");
+    --art: url("xmas(1).webp");
 }
 
 * {
@@ -77,17 +77,13 @@ body:before {
     position: absolute;
     top: -3rem;
     color: #d9b36f;
-
     text-shadow: 0 0 7px rgba(255,199,112,.4);
-
     animation: fall var(--time) linear infinite;
-
     opacity: var(--opacity);
     font-size: var(--size);
 }
 
 @keyframes fall {
-
     0% {
         transform: translate(0,-8vh) rotate(0);
     }
@@ -96,7 +92,6 @@ body:before {
         transform: translate(var(--drift),115vh)
                    rotate(240deg);
     }
-
 }
 
 /* MAIN SCREEN */
@@ -118,7 +113,6 @@ body:before {
 
 .invitation {
     width: min(100%,435px);
-
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -126,7 +120,6 @@ body:before {
 
 .stage {
     width: 100%;
-
     aspect-ratio: 1638/2048;
 
     position: relative;
@@ -166,7 +159,7 @@ body:before {
 
     left: 0;
     right: 0;
-    top: 54.44%;
+    top: 54.93%;
     bottom: 0;
 
     background: linear-gradient(
@@ -183,14 +176,14 @@ body:before {
     box-shadow: inset 0 1px 1px #bd655947;
 }
 
-/* CLOSED ENVELOPE: TRIANGLE POINTING DOWN */
+/* CLOSED ENVELOPE TRIANGLE */
 
 .lid-down {
 
     position: absolute;
 
     left: 0;
-    top: 54.44%;
+    top: 54.93%;
 
     width: 100%;
     height: 33%;
@@ -232,7 +225,6 @@ body:before {
 
     transition: height .45s
                 cubic-bezier(.36,.75,.22,1);
-
 }
 
 /* OPEN ENVELOPE: TRIANGLE POINTING UP */
@@ -242,7 +234,7 @@ body:before {
     position: absolute;
 
     left: 0;
-    bottom: 45.56%;
+    bottom: 45.07%;
 
     width: 100%;
     height: 0;
@@ -269,10 +261,7 @@ body:before {
 
     transition: height .55s
                 cubic-bezier(.22,.72,.24,1);
-
 }
-
-/* CLOSE THE DOWNWARD TRIANGLE */
 
 .stage.opening .lid-down,
 .stage.open .lid-down {
@@ -280,8 +269,6 @@ body:before {
     height: 0;
 
 }
-
-/* REVEAL THE UPWARD TRIANGLE */
 
 .stage.flap-open .lid-up,
 .stage.open .lid-up {
@@ -295,7 +282,6 @@ body:before {
 .paper-window {
 
     position: absolute;
-
     inset: 0;
 
     overflow: hidden;
@@ -310,13 +296,13 @@ body:before {
     clip-path: polygon(
         0 0,
         100% 0,
-        100% 54.46%,
-        96% 54.46%,
+        100% 54.93%,
+        96% 54.93%,
         60% 83%,
         50% 91%,
         40% 83%,
-        4.3% 54.46%,
-        0 54.46%
+        4.3% 54.93%,
+        0 54.93%
     );
 
     transform: translateY(56%);
@@ -335,20 +321,19 @@ body:before {
     z-index: 5;
 
     clip-path: polygon(
-        0 54.44%,
-        3.85% 54.44%,
+        0 54.93%,
+        3.85% 54.93%,
         39.4% 82.3%,
         50% 91%,
         60.7% 82.3%,
-        96.3% 54.44%,
-        100% 54.44%,
+        96.3% 54.93%,
+        100% 54.93%,
         100% 100%,
         0 100%
     );
-
 }
 
-/* ORIGINAL HPL WAX SEAL */
+/* ORIGINAL FIXED HPL WAX SEAL */
 
 .seal {
 
@@ -376,19 +361,14 @@ body:before {
         39.5% 89%,
         38.45% 85.5%
     );
-
 }
 
 /* COMPLETE ORIGINAL ARTWORK */
 
 .whole {
-
     opacity: 0;
-
     z-index: 7;
-
     transition: opacity .28s;
-
     border-radius: 1px;
 }
 
@@ -414,7 +394,6 @@ body:before {
 .controls {
 
     width: 100%;
-
     position: relative;
 
     padding: 16px 3px 2px;
@@ -541,10 +520,10 @@ body:before {
     background: #3d090e8a;
 
     text-decoration: none;
-
     font: 1.04rem Georgia, serif;
 
     cursor: pointer;
+    touch-action: manipulation;
 
     transition: background .2s, transform .2s;
 
@@ -656,7 +635,6 @@ body:before {
     content: "";
 
     position: absolute;
-
     inset: 3px;
 
     border: 1px solid currentColor;
@@ -762,15 +740,9 @@ body:before {
 
             <div class="back"></div>
 
-            <!-- OPEN TRIANGLE POINTS UP -->
-
             <div class="lid-up"></div>
 
-            <!-- CLOSED TRIANGLE POINTS DOWN -->
-
             <div class="lid-down"></div>
-
-            <!-- INVITATION PAPER -->
 
             <div class="paper-window">
 
@@ -780,25 +752,19 @@ body:before {
 
             </div>
 
-            <!-- ORIGINAL ENVELOPE -->
-
             <div class="art front"
                  aria-hidden="true">
             </div>
-
-            <!-- FIXED WAX SEAL -->
 
             <div class="art seal"
                  aria-hidden="true">
             </div>
 
-            <!-- ORIGINAL INVITATION -->
-
             <div class="art whole"
                  role="img"
                  aria-label="HPL X-MAS Holiday Dinner,
-                 December 23, 8.00 PM,
-                 172 Kifissias Ave., Maroussi">
+                 December 23, arrival 8:30–9:00 PM,
+                 Yellow Restaurant Kifisia">
             </div>
 
         </div>
@@ -831,10 +797,10 @@ body:before {
 
                 </a>
 
-                <!-- VIEW LOCATION -->
+                <!-- NEW RESTAURANT LOCATION -->
 
                 <a class="action"
-                   href="https://www.google.com/maps/search/?api=1&amp;query=Leoforos%20Kifisias%20172%2C%20Marousi%2C%20Greece"
+                   href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14a19ee4e5fe9be9:0xb43b9941032e93f9?sa=X&amp;ved=1t:8290&amp;ictx=111"
                    target="_blank"
                    rel="noopener noreferrer">
 
@@ -943,10 +909,12 @@ function finish() {
 
     stage.setAttribute(
         'aria-label',
-        'HPL X-MAS Holiday Dinner invitation, December 23 at 8 PM, 172 Kifissias Ave., Maroussi'
+        'HPL X-MAS Holiday Dinner, December 23, arrival 8:30–9:00 PM, Yellow Restaurant Kifisia'
     );
 
     stage.removeAttribute('tabindex');
+
+    stage.removeAttribute('aria-expanded');
 
     actions.classList.add('visible');
 
@@ -991,15 +959,11 @@ function openInvitation() {
 
     timers.push(
 
-        /* OPEN UPWARD TRIANGLE */
-
         setTimeout(() => {
 
             stage.classList.add('flap-open');
 
         }, reduced ? 0 : 450),
-
-        /* TRIANGLE FULLY OPEN */
 
         setTimeout(() => {
 
@@ -1007,15 +971,11 @@ function openInvitation() {
 
         }, reduced ? 0 : 1050),
 
-        /* LIFT INVITATION */
-
         setTimeout(() => {
 
             stage.classList.add('lifting');
 
         }, reduced ? 0 : 1750),
-
-        /* FINISH */
 
         setTimeout(
 
